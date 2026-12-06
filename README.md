@@ -1,5 +1,7 @@
 # dsh-skill-rules
 
+[中文](README.md) · [English](README.en.md)
+
 为 DeepSeek Harness 侧边栏增加一个 **“技能与规则”** 一级面板：
 
 - **技能**：按来源列出当前会话实际可见的 skill，搜索、过滤、逐项开关，展开可看 `SKILL.md` 正文。
