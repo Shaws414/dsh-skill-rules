@@ -1,0 +1,37 @@
+#!/bin/sh
+# Reject staged files larger than 20 KB (about 5,000 tokens).
+# Lockfiles, generated/build output, and paths listed in the allowlist are skipped.
+set -u
+
+LIMIT=20480
+ALLOW=".githooks/size-allowlist"
+tmp="${TMPDIR:-/tmp}/dsh-size-hook.$$"
+trap 'rm -f "$tmp"' EXIT
+
+failed=0
+git -c core.quotepath=false diff --cached --name-only --diff-filter=ACMR > "$tmp"
+
+while IFS= read -r file; do
+  [ -z "$file" ] && continue
+
+  case "$file" in
+    *.lock|*package-lock.json|*pnpm-lock.yaml|*yarn.lock|*.min.js|*.min.css|*.map) continue ;;
+    dist/*|*/dist/*|build/*|*/build/*|coverage/*|*/coverage/*) continue ;;
+  esac
+
+  if [ -f "$ALLOW" ] && tr -d '\r' < "$ALLOW" | grep -Fxq -- "$file"; then
+    continue
+  fi
+
+  if [ -f "$file" ]; then
+    size=$(wc -c < "$file" | tr -d '[:space:]')
+    if [ "$size" -gt "$LIMIT" ]; then
+      kb=$((size / 1024))
+      echo "提交被拒：$file 是 ${kb} KB，超过 20 KB 限制。" >&2
+      echo "请按功能拆成几个文件再提交；不要用 --no-verify 绕过。" >&2
+      failed=1
+    fi
+  fi
+done < "$tmp"
+
+[ "$failed" -eq 0 ]

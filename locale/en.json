@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Skills & rules",
+    "description": "Adds a Skills & rules panel to the sidebar. It lists the skills visible to the current session with per-skill switches, and shows the global and workspace AGENTS.md chain in load order so you can review or edit it. Skills registered by a plugin at runtime have no file to edit, so they are shown read-only."
+  }
+}

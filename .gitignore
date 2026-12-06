@@ -1,0 +1,40 @@
+# dependencies
+node_modules/
+
+# logs and temp
+*.log
+*.tmp
+tmp/
+.DS_Store
+Thumbs.db
+
+# local tooling
+.vscode/
+.idea/
+
+# build output
+dist/
+coverage/
+
+# secrets
+.env
+.env.*
+
+# media (not stored in Git)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.bmp
+*.ico
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.ogg
+*.mp4
+*.mov
+*.webm
+*.avi
+*.mkv

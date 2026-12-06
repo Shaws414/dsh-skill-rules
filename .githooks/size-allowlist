@@ -1,0 +1,3 @@
+# Paths grandfathered above the 20 KB limit. Split them before adding more.
+client.js
+index.js
